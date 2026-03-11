@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Dto\Tab;
+use App\Models\Category;
+
 class RecipeController extends Controller
 {
-    public function index()
+    public function index(?Category $category = null)
     {
         $recipes = collect([
             (object)[
@@ -14,7 +17,10 @@ class RecipeController extends Controller
                 'time_min' => 20,
                 'time_max' => 35,
                 'categories' => ['Rapide', 'Nutri +'],
-                'tags' => ['Peu de vaisselle', 'Healthy'],
+                'tags' => [
+                    (object)['name' => 'Healthy', 'color' => '#84cc16'],
+                    (object)['name' => 'Économique', 'color' => '#22c55e']
+                ],
                 'ingredients' => [
                     ['name' => 'Poulet', 'quantity' => 200, 'unit' => 'g'],
                     ['name' => 'Carotte', 'quantity' => 100, 'unit' => 'g', 'note' => 'en rondelles'],
@@ -33,7 +39,10 @@ class RecipeController extends Controller
                 'time_min' => 10,
                 'time_max' => 15,
                 'categories' => ['Rapide', 'Végétarien'],
-                'tags' => ['Healthy', 'Économique'],
+                'tags' => [
+                    (object)['name' => 'Healthy', 'color' => '#84cc16'],
+                    (object)['name' => 'Économique', 'color' => '#22c55e']
+                ],
                 'ingredients' => [
                     ['name' => 'Quinoa', 'quantity' => 100, 'unit' => 'g'],
                     ['name' => 'Pois chiches', 'quantity' => 150, 'unit' => 'g'],
@@ -52,7 +61,10 @@ class RecipeController extends Controller
                 'time_min' => 15,
                 'time_max' => 25,
                 'categories' => ['Rapide', 'Nutri +'],
-                'tags' => ['Peu de vaisselle', 'Comfort food'],
+                'tags' => [
+                    (object)['name' => 'Healthy', 'color' => '#84cc16'],
+                    (object)['name' => 'Économique', 'color' => '#22c55e']
+                ],
                 'ingredients' => [
                     ['name' => 'Pâtes', 'quantity' => 150, 'unit' => 'g'],
                     ['name' => 'Saumon', 'quantity' => 100, 'unit' => 'g'],
@@ -66,6 +78,22 @@ class RecipeController extends Controller
             ],
         ]);
 
-        return view('recipe.index', compact('recipes'));
+        $categories = Category::all()
+            ->map(function ($cat) use ($category) {
+                return new Tab(
+                    $cat->name,
+                    route('recipe.index', $cat),
+                    $category?->id === $cat->id
+                );
+            })
+            ->prepend(
+                new Tab(
+                    'Toutes',
+                    '/',
+                    $category === null
+                )
+            );
+
+        return view('recipe.index', compact('recipes', 'categories'));
     }
 }

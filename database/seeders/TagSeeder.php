@@ -14,14 +14,16 @@ class TagSeeder extends Seeder
     public function run(): void
     {
         $tags = [
-            'Peu de vaisselle',
-            'Économique',
-            'Rapide'
+            ['name' => 'Peu de vaisselle', 'color' => '#8b5cf6'],
+            ['name' => 'Économique', 'color' => '#3b82f6'],
+            ['name' => 'Rapide', 'color' => '#ec4899'],
         ];
 
         foreach ($tags as $tag) {
             Tag::firstOrCreate([
-                'name' => $tag,
+                'name' => $tag['name'],
+            ], [
+                'color' => $tag['color']
             ]);
         }
     }

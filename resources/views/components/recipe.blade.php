@@ -16,12 +16,14 @@
             <span class="text-sm">{{ $recipe->time_min }} - {{ $recipe->time_max }} min</span>
         </div>
 
-        @isset($tags)
+        @if(count($recipe->tags) > 0)
             <div class="flex flex-wrap gap-2">
-                @foreach($tags as $tag)
-                    <span class="px-3 py-1 rounded-full text-xs font-medium">
-                    tag
-                </span>
+                @foreach($recipe->tags as $tag)
+                    <span
+                        class="px-3 py-1 rounded-full text-xs font-medium text-white"
+                        style="background-color: {{ $tag->color }}">
+                        {{ $tag->name }}
+                    </span>
                 @endforeach
             </div>
         @endif
