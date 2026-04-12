@@ -8,6 +8,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Recipe extends Model
 {
+    protected $fillable = [
+        'title',
+        'subtitle',
+        'photo_path',
+        'time_min',
+        'time_max',
+    ];
+
     public function categories(): BelongsToMany
     {
         return $this->belongsToMany(Category::class, 'category_recipe');
